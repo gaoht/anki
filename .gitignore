@@ -1,0 +1,29 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local app data
+config.json
+words.json
+vocab.csv
+.tmp*/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
