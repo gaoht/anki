@@ -493,9 +493,20 @@ def ensure_vocab_fields(url: str) -> None:
 def vocab_card_template_front() -> str:
     return (
         f"<div class='av-card av-front'>"
-        f"<div class='av-word'>{{{{{FRONT_FIELD}}}}}</div>"
+        f"<div class='av-word' id='av-word'>{{{{{FRONT_FIELD}}}}}</div>"
         f"{{{{#{PRONUNCIATION_FIELD}}}}}<div class='av-pron'>{{{{{PRONUNCIATION_FIELD}}}}}</div>{{{{/{PRONUNCIATION_FIELD}}}}}"
         f"<div class='av-audio'>{{{{tts en_US voices=Apple_Samantha,Microsoft_Zira,Google_US_English:{FRONT_FIELD}}}}}</div>"
+        f"<script>"
+        f"(function(){{"
+        f"var el=document.getElementById('av-word');"
+        f"var text=el.textContent.trim();"
+        f"var len=text.length;"
+        f"var w=el.parentElement.clientWidth*0.92;"
+        f"var size=Math.floor(w/(len*0.40));"
+        f"size=Math.max(42,Math.min(68,size));"
+        f"el.style.fontSize=size+'px';"
+        f"}})();"
+        f"</script>"
         f"</div>"
     )
 
@@ -551,10 +562,14 @@ CARD_CSS = """
 }
 .av-word {
   margin: 110px 0 26px;
+  padding: 0 12px;
   color: #ff75d8;
-  font-size: 82px;
+  font-size: 64px;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .av-pron {
   margin: 18px 0 0;
@@ -562,7 +577,7 @@ CARD_CSS = """
   width: 100%;
   border-top: 2px solid #ddd;
   color: #ff75d8;
-  font-size: 54px;
+  font-size: 30px;
   text-align: center;
 }
 .av-back-word {
